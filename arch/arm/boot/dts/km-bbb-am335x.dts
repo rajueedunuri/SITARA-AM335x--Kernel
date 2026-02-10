@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (C) 2012 Texas Instruments Incorporated - https://www.ti.com/
+ */
+/dts-v1/;
+
+#include "am33xx.dtsi"
+#include "am335x-bone-common.dtsi"
+/* #include "am335x-boneblack-common.dtsi" */
+
+/ {
+	model = "TI AM335x BeagleBone Black";
+	compatible = "ti,am335x-bone-black", "ti,am335x-bone", "ti,am33xx";
+
+	cpus {
+		cpu@0 {
+			cpu0-supply = <&dcdc2_reg>;
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x20000000>; /* 512 MB */
+	};
+
+	chosen {
+		stdout-path = &uart0;
+	};
+
+	chosen {
+		base_dtb = "am335x-boneblack.dts";
+		base_dtb_timestamp = __TIMESTAMP__;
+	};
+
+
+	vmmcsd_fixed: fixedregulator0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vmmcsd_fixed";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
+
+};
+&am33xx_pinmux{
+        uart0_pins: pinmux_uart0_pins {
+                pinctrl-single,pins = <
+                        AM33XX_IOPAD(0x970, PIN_INPUT_PULLUP | MUX_MODE0)       /* uart0_rxd.uart0_rxd */
+                        AM33XX_IOPAD(0x974, PIN_OUTPUT_PULLDOWN | MUX_MODE0)    /* uart0_txd.uart0_txd */
+                >;
+        };
+
+        mmc1_pins: pinmux_mmc1_pins {   /* mmc1[mmc0]-SDCARD; mmc2[mmc1]-eMMC */
+                pinctrl-single,pins = <
+                        AM33XX_IOPAD(0x960, PIN_INPUT | MUX_MODE7)              /* spio0_cs1.gpio0_6 */
+                        AM33XX_IOPAD(0x8fc, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_dat0.mmc0_dat0 */
+                        AM33XX_IOPAD(0x8f8, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_dat1.mmc0_dat1 */
+                        AM33XX_IOPAD(0x8f4, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_dat2.mmc0_dat2 */
+                        AM33XX_IOPAD(0x8f0, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_dat3.mmc0_dat3 */
+                        AM33XX_IOPAD(0x904, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_cmd.mmc0_cmd */
+                        AM33XX_IOPAD(0x900, PIN_INPUT_PULLUP | MUX_MODE0)       /* mmc0_clk.mmc0_clk */
+                >;
+        };
+        emmc_pins: pinmux_emmc_pins {
+                pinctrl-single,pins = <
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_CSN1, PIN_INPUT_PULLUP, MUX_MODE2) /* gpmc_csn1.mmc1_clk */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_CSN2, PIN_INPUT_PULLUP, MUX_MODE2) /* gpmc_csn2.mmc1_cmd */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD0, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad0.mmc1_dat0 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD1, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad1.mmc1_dat1 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD2, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad2.mmc1_dat2 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD3, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad3.mmc1_dat3 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD4, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad4.mmc1_dat4 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD5, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad5.mmc1_dat5 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD6, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad6.mmc1_dat6 */
+                        AM33XX_PADCONF(AM335X_PIN_GPMC_AD7, PIN_INPUT_PULLUP, MUX_MODE1) /* gpmc_ad7.mmc1_dat7 */
+                >;
+        };
+	lcd_pins: pinmux_lcd_pins {
+       		 pinctrl-single,pins = <
+                	AM33XX_IOPAD(0x8a0, PIN_OUTPUT | MUX_MODE7) /* gpio2_22 LCD_RS */
+                	AM33XX_IOPAD(0x8a4, PIN_OUTPUT | MUX_MODE7) /* gpio2_23 LCD_RW */
+                	AM33XX_IOPAD(0x8a8, PIN_OUTPUT | MUX_MODE7) /* gpio2_24 LCD_EN */
+                	AM33XX_IOPAD(0x840, PIN_OUTPUT | MUX_MODE7) /* gpio1_12 LCD_D4 */
+                	AM33XX_IOPAD(0x844, PIN_OUTPUT | MUX_MODE7) /* gpio1_13 LCD_D5 */
+                	AM33XX_IOPAD(0x848, PIN_OUTPUT | MUX_MODE7) /* gpio1_14 LCD_D6 */
+               		AM33XX_IOPAD(0x84c, PIN_OUTPUT | MUX_MODE7) /* gpio1_15 LCD_D7 */
+        	>;
+	};
+
+        i2c1_pins:pinmux_i2c1_pins{
+                pinctrl-single,pins = <
+                        AM33XX_PADCONF(AM335X_PIN_SPI0_CS0, PIN_INPUT_PULLUP, MUX_MODE2)        /* spi0_cs0.i2c0_scl */
+                        AM33XX_PADCONF(AM335X_PIN_SPI0_D1, PIN_INPUT_PULLUP, MUX_MODE2)         /* spi0_d1.i2c0_sda */
+                >;
+        };
+	
+ };
+
+&uart0{
+          pinctrl-names = "default";
+          pinctrl-0 = <&uart0_pins>;
+ 
+          status = "okay";
+};
+  
+&mmc1{
+          status = "okay";
+          bus-width = <0x4>;
+          pinctrl-names = "default";
+          pinctrl-0 = <&mmc1_pins>;
+          cd-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+          vmmc-supply = <&vmmcsd_fixed>;
+};
+    
+&mmc2{
+          vmmc-supply = <&vmmcsd_fixed>;
+          pinctrl-names = "default";
+          pinctrl-0 = <&emmc_pins>;
+          bus-width = <8>;
+          status = "okay";
+ }; 
+
+&i2c1 {
+          pinctrl-names = "default";
+          pinctrl-0 = <&i2c1_pins>;
+ 
+          status = "okay";
+          clock-frequency = <100000>;
+          symlink = "bone/i2c/0";
+
+	  rtc1: ds1307@68 {
+                 compatible = "dallas,ds1307";
+                 reg = <0x68>;
+                 #address-cells = <1>;
+                 #size-cells = <1>;
+         };
+};
+
+&tscadc {
+         status = "okay";
+         adc {
+         ti,adc-channels = <0 1 >;   //LM35 and  Potentiometer
+         };
+ };
+
+&cpu0_opp_table {
+	/*
+	 * All PG 2.0 silicon may not support 1GHz but some of the early
+	 * BeagleBone Blacks have PG 2.0 silicon which is guaranteed
+	 * to support 1GHz OPP so enable it for PG 2.0 on this board.
+	 */
+	oppnitro-1000000000 {
+		opp-supported-hw = <0x06 0x0100>;
+	};
+};
+

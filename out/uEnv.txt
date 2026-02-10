@@ -1,0 +1,2 @@
+uname_r=4.19.94-gbce566dcf-dirty
+board_no=1
